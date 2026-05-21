@@ -1,0 +1,58 @@
+/* Minimal reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: white;
+  color: #1A1A1A;
+}
+
+/* Print styles */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    page-break-after: always;
+    width: 210mm;
+    min-height: 297mm;
+    box-sizing: border-box;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+}
+
+/* Screen preview styles */
+@media screen {
+  body {
+    background: #f0f0f0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+  }
+}
